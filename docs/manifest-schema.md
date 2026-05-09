@@ -16,7 +16,6 @@ logic in YAML.
 | `templates`            | yes      | Array<String>                 | Base template sets, applied in order (e.g. `[shared, ruby, ruby-gem]`). |
 | `name`                 | no       | String                        | Human-readable name. Defaults to `id`. |
 | `subtype`              | no       | String                        | Finer classification (e.g. `gem`, `rails`). |
-| `extends`              | no       | Array<String>                 | Conceptual parent manifests. Currently informational. |
 | `capabilities`         | no       | Hash                          | See [Capabilities](#capabilities). |
 | `variables`            | no       | Hash<String, Hash>            | Variables and defaults available in templates. |
 | `initializer`          | no       | Hash                          | Upstream command to bootstrap the project. See [Initializer](#initializer). |

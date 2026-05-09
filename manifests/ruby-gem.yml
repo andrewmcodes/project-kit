@@ -4,8 +4,6 @@ name: Ruby Gem
 language: ruby
 type: library
 subtype: gem
-extends:
-  - baseline
 
 capabilities:
   supported:

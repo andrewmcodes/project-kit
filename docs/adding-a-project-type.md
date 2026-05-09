@@ -12,7 +12,6 @@ version: 1
 id: my-type
 language: ruby
 type: application
-extends: [baseline]
 
 capabilities:
   supported: [coverage, github-actions, mise]

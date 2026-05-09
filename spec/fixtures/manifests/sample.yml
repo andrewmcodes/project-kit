@@ -2,8 +2,6 @@ version: 1
 id: sample
 language: ruby
 type: library
-extends:
-  - baseline
 capabilities:
   supported:
     - cli

@@ -4,8 +4,6 @@ name: Rails Application
 language: ruby
 type: application
 subtype: rails
-extends:
-  - baseline
 
 capabilities:
   supported:

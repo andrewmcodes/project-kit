@@ -14,7 +14,7 @@ module ProjectKit
 
     KNOWN_KEYS = %w[
       version id language type templates
-      name subtype extends
+      name subtype
       capabilities variables initializer
       capability_templates mise patchers
     ].freeze
@@ -76,9 +76,6 @@ module ProjectKit
 
     #: () -> String
     def display_name = data["name"] || id
-
-    #: () -> Array[String]
-    def extends = Array(data["extends"])
 
     #: () -> Array[String]
     def template_sets = Array(data["templates"])

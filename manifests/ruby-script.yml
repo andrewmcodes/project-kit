@@ -3,8 +3,6 @@ id: ruby-script
 name: Ruby Script
 language: ruby
 type: script
-extends:
-  - baseline
 
 capabilities:
   supported:

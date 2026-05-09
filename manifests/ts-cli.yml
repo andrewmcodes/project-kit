@@ -3,8 +3,6 @@ id: ts-cli
 name: TypeScript CLI
 language: typescript
 type: cli
-extends:
-  - baseline
 
 capabilities:
   supported:
