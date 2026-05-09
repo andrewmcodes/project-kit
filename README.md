@@ -2,6 +2,8 @@
 
 Generic project scaffolding platform built around declarative manifests, shared baseline files, capability overlays, upstream ecosystem generators, and code patchers.
 
+📚 **Documentation:** <https://andrewmcodes.github.io/project-kit/>
+
 ## Why
 
 New repositories repeatedly require the same setup work: README, LICENSE, .editorconfig, .gitignore, AGENTS.md, mise.toml, CI workflows, and project-type-specific bootstrapping. Existing generators like `bundle gem` and `rails new` solve only part of the problem. `project-kit` composes them with shared conventions so every repo starts from the same baseline.
@@ -26,8 +28,11 @@ project-kit new ruby-gem my_gem --cli --typed
 project-kit new rails-app my_app
 project-kit new ruby-script my_script
 project-kit new ts-cli color-tool
-project-kit list
-project-kit doctor
+
+project-kit new ruby-gem my_gem --force         # overwrite a non-empty destination
+project-kit new ruby-gem my_gem -d ~/projects   # parent directory for the new project
+project-kit list                                # show available types and their capabilities
+project-kit doctor [PATH]                       # validate a generated project
 ```
 
 ## Built-in project types
@@ -39,9 +44,9 @@ project-kit doctor
 
 ## Capabilities
 
-Capability flags toggle optional template sets:
+Capability flags toggle optional template sets and initializer arguments:
 
-- `cli` `typed` `docs` `release` `coverage` `github-actions` `mise`
+- `cli` `typed` `coverage` `github-actions` `mise`
 
 Each manifest declares `supported` and `default` capabilities. Pass `--<capability>` or `--no-<capability>` to override.
 

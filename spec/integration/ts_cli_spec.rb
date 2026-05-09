@@ -17,6 +17,7 @@ RSpec.describe "ts-cli project type", :integration do
         "LICENSE",
         "README.md",
         "bin/color-tool.js",
+        "eslint.config.js",
         "mise.toml",
         "package.json",
         "src/cli.ts",
