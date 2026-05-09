@@ -1,0 +1,39 @@
+version: 1
+id: sample
+language: ruby
+type: library
+extends:
+  - baseline
+capabilities:
+  supported:
+    - cli
+    - typed
+    - coverage
+    - github-actions
+    - mise
+  default:
+    - mise
+    - github-actions
+variables:
+  ruby_version:
+    default: "3.4"
+initializer:
+  command: "echo init {{ name }}"
+  append_if:
+    cli:
+      - "--exe"
+templates:
+  - shared
+  - ruby
+  - sample
+capability_templates:
+  cli:
+    - cli
+mise:
+  tools:
+    ruby: "{{ ruby_version }}"
+  tasks:
+    test:
+      run: "bundle exec rspec"
+patchers:
+  - ruby/spec_helper

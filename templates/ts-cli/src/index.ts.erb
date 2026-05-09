@@ -1,0 +1,8 @@
+export interface RunOptions {
+  args: string[];
+}
+
+export function run({ args }: RunOptions): number {
+  console.log(`Hello from <%= name %>! args=${JSON.stringify(args)}`);
+  return 0;
+}

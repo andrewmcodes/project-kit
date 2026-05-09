@@ -1,0 +1,9 @@
+# frozen_string_literal: true
+
+module <%= name.split(/[-_]/).map(&:capitalize).join %>
+  VERSION = "0.1.0"
+
+  def self.run(args)
+    puts "Hello from <%= name %>! args=#{args.inspect}"
+  end
+end

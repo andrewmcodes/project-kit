@@ -1,0 +1,75 @@
+version: 1
+id: ruby-gem
+name: Ruby Gem
+language: ruby
+type: library
+subtype: gem
+extends:
+  - baseline
+
+capabilities:
+  supported:
+    - cli
+    - typed
+    - docs
+    - release
+    - coverage
+    - github-actions
+    - mise
+  default:
+    - mise
+    - github-actions
+    - coverage
+
+variables:
+  ruby_version:
+    default: "3.4"
+  author:
+    default: "TODO Author"
+
+initializer:
+  command: "bundle gem {{ name }} --test=rspec --mit --no-coc --linter=standard --git"
+  append_if:
+    cli:
+      - "--exe"
+
+templates:
+  - shared
+  - ruby
+  - ruby-gem
+
+capability_templates:
+  cli:
+    - cli
+  github-actions:
+    - github-actions
+  coverage:
+    - coverage-ruby
+  typed:
+    - typed
+
+mise:
+  tools:
+    ruby: "{{ ruby_version }}"
+  tasks:
+    install:
+      description: "Install gem dependencies"
+      run: "bundle install"
+    test:
+      description: "Run the test suite"
+      run: "bundle exec rspec"
+    lint:
+      description: "Run the linter"
+      run: "bundle exec standardrb"
+    "lint:fix":
+      description: "Auto-fix linter offenses"
+      run: "bundle exec standardrb --fix"
+    check:
+      description: "Run lint and tests"
+      depends:
+        - lint
+        - test
+
+patchers:
+  - ruby/gemspec
+  - ruby/spec_helper

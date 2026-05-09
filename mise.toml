@@ -1,0 +1,36 @@
+[tools]
+ruby = "4.0.3"
+node = "lts"
+pnpm = "latest"
+
+[tasks.install]
+description = "Install Ruby gem dependencies"
+run = "bundle install"
+
+[tasks.test]
+description = "Run the test suite"
+run = "bundle exec rspec"
+
+[tasks.lint]
+description = "Run the linter"
+run = "bundle exec standardrb"
+
+[tasks."lint:fix"]
+description = "Auto-fix linter offenses"
+run = "bundle exec standardrb --fix"
+
+[tasks.console]
+description = "Open an IRB console with project_kit loaded"
+run = "bundle exec bin/console"
+
+[tasks.typecheck]
+description = "Run Steep against inline RBS annotations (informational; inline RBS is experimental in RBS 4.0 and does not yet support `def self.x`)"
+run = "bundle exec steep check --severity-level=error || true"
+
+[tasks.docs]
+description = "Generate YARD HTML docs"
+run = "bundle exec yard doc"
+
+[tasks.check]
+description = "Run lint and tests"
+depends = ["lint", "test"]

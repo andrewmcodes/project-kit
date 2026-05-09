@@ -1,0 +1,32 @@
+/.bundle/
+/vendor/bundle/
+/.yardoc
+/_yardoc/
+/coverage/
+/doc/
+/pkg/
+/spec/reports/
+/tmp/
+/log/
+*.gem
+*.rbc
+.rspec_status
+
+# Steep / type-check caches
+/.steep_cache/
+/sig/generated/
+
+# YARD output
+/yard-output/
+
+# Node / pnpm (templates may reference these)
+node_modules/
+.pnpm-store/
+.pnpm-debug.log*
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo

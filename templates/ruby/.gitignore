@@ -1,0 +1,22 @@
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs and temp
+log/
+tmp/
+*.log
+
+# Ruby
+/.bundle/
+/vendor/bundle/
+/coverage/
+/pkg/
+/spec/reports/
+/.yardoc/
+*.gem
+*.rbc
+.rspec_status

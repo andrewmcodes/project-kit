@@ -1,0 +1,15 @@
+# Minimal RBS stub for the Thor gem so Steep can resolve `Thor` symbols
+# until rbs/collection ships first-party signatures. Anything not declared
+# here falls back to `untyped`.
+
+class Thor
+  def self.start: (Array[String]) -> void
+  def self.desc: (String, String) -> void
+  def self.long_desc: (String) -> void
+  def self.method_option: (Symbol | String, **untyped) -> void
+  def self.exit_on_failure?: () -> bool
+
+  def options: () -> Hash[Symbol | String, untyped]
+  def say: (String, ?Symbol) -> void
+  def invoke: (*untyped) -> untyped
+end

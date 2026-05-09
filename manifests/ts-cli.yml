@@ -1,0 +1,65 @@
+version: 1
+id: ts-cli
+name: TypeScript CLI
+language: typescript
+type: cli
+extends:
+  - baseline
+
+capabilities:
+  supported:
+    - cli
+    - coverage
+    - github-actions
+    - mise
+  default:
+    - cli
+    - mise
+    - github-actions
+    - coverage
+
+variables:
+  node_version:
+    default: "lts"
+  pnpm_version:
+    default: "latest"
+  author:
+    default: "TODO Author"
+
+templates:
+  - shared
+  - ts
+  - ts-cli
+
+capability_templates:
+  github-actions:
+    - github-actions
+  coverage:
+    - coverage-ts
+
+mise:
+  tools:
+    node: "{{ node_version }}"
+    pnpm: "{{ pnpm_version }}"
+  tasks:
+    install:
+      description: "Install dependencies"
+      run: "pnpm install"
+    build:
+      description: "Build the CLI"
+      run: "pnpm run build"
+    test:
+      description: "Run the test suite"
+      run: "pnpm test"
+    lint:
+      description: "Run the linter"
+      run: "pnpm run lint"
+    typecheck:
+      description: "Run the TypeScript compiler in check mode"
+      run: "pnpm run typecheck"
+    check:
+      description: "Run lint, typecheck, and tests"
+      depends:
+        - lint
+        - typecheck
+        - test

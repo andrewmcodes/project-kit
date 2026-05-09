@@ -1,0 +1,63 @@
+version: 1
+id: rails-app
+name: Rails Application
+language: ruby
+type: application
+subtype: rails
+extends:
+  - baseline
+
+capabilities:
+  supported:
+    - coverage
+    - github-actions
+    - mise
+  default:
+    - mise
+    - github-actions
+    - coverage
+
+variables:
+  ruby_version:
+    default: "3.4"
+  rails_version:
+    default: "8.0"
+  author:
+    default: "TODO Author"
+
+initializer:
+  command: "rails new {{ name }} --skip-bundle --skip-git"
+
+templates:
+  - shared
+  - ruby
+  - rails
+
+capability_templates:
+  github-actions:
+    - github-actions
+  coverage:
+    - coverage-ruby
+
+mise:
+  tools:
+    ruby: "{{ ruby_version }}"
+  tasks:
+    install:
+      description: "Install gem dependencies"
+      run: "bundle install"
+    test:
+      description: "Run the test suite"
+      run: "bundle exec rspec"
+    lint:
+      description: "Run the linter"
+      run: "bundle exec standardrb"
+    server:
+      description: "Boot the Rails server"
+      run: "bundle exec rails server"
+    console:
+      description: "Open a Rails console"
+      run: "bundle exec rails console"
+
+patchers:
+  - rails/rspec
