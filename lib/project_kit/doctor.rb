@@ -29,6 +29,11 @@ module ProjectKit
     # @return [Boolean]
     #: () -> bool
     def call
+      unless File.directory?(path)
+        log "path does not exist: #{path}"
+        return false
+      end
+
       missing = BASELINE_FILES.reject { |f| File.exist?(File.join(path, f)) }
 
       if missing.empty?

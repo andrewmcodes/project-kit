@@ -9,8 +9,6 @@ capabilities:
   supported:
     - cli
     - typed
-    - docs
-    - release
     - coverage
     - github-actions
     - mise
@@ -30,6 +28,8 @@ initializer:
   append_if:
     cli:
       - "--exe"
+    typed:
+      - "--rbs"
 
 templates:
   - shared
@@ -37,14 +37,10 @@ templates:
   - ruby-gem
 
 capability_templates:
-  cli:
-    - cli
   github-actions:
     - github-actions
   coverage:
     - coverage-ruby
-  typed:
-    - typed
 
 mise:
   tools:

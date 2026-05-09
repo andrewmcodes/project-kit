@@ -36,6 +36,18 @@ RSpec.describe ProjectKit::Doctor do
       end
     end
 
+    it "returns false and reports the path itself when the path does not exist" do
+      with_tmpdir do |dir|
+        missing_path = dir.join("does-not-exist")
+        io = StringIO.new
+        doctor = described_class.new(path: missing_path.to_s, logger: io)
+
+        expect(doctor.call).to be false
+        expect(io.string).to include("path does not exist: #{File.expand_path(missing_path.to_s)}")
+        expect(io.string).not_to include("missing in")
+      end
+    end
+
     it "writes log output via puts on the supplied logger" do
       with_tmpdir do |dir|
         io = StringIO.new

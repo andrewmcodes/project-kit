@@ -20,7 +20,7 @@ module ProjectKit
     ].freeze
 
     KNOWN_CAPABILITIES = %w[
-      cli typed docs release coverage github-actions mise
+      cli typed coverage github-actions mise
     ].freeze
 
     attr_reader :path #: String
