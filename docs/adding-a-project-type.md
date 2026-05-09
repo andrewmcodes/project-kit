@@ -1,3 +1,8 @@
+---
+title: Adding a Project Type
+nav_order: 4
+---
+
 # Adding a New Project Type
 
 A project type is the combination of a manifest, templates, and (optionally)

@@ -1,0 +1,24 @@
+title: project-kit
+description: >-
+  Generic project scaffolding platform built on declarative manifests,
+  capability overlays, upstream ecosystem generators, and code patchers.
+url: https://andrewmcodes.github.io
+baseurl: /project-kit
+
+remote_theme: just-the-docs/just-the-docs
+
+color_scheme: dark
+search_enabled: true
+
+aux_links:
+  GitHub: https://github.com/andrewmcodes/project-kit
+  RubyGems: https://rubygems.org/gems/project_kit
+
+footer_content: >-
+  project-kit · MIT License ·
+  <a href="https://github.com/andrewmcodes/project-kit">GitHub</a>
+
+plugins:
+  - jekyll-remote-theme
+  - jekyll-seo-tag
+  - jekyll-sitemap

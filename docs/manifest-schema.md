@@ -1,3 +1,8 @@
+---
+title: Manifest Schema
+nav_order: 2
+---
+
 # Manifest Schema v1
 
 A `project-kit` manifest is a YAML file under `manifests/<id>.yml` that

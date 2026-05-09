@@ -1,3 +1,8 @@
+---
+title: Template Overlays
+nav_order: 3
+---
+
 # Template Overlay Model
 
 Templates are organized as **layered overlays** that compose into the final
