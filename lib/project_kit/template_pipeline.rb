@@ -84,8 +84,8 @@ module ProjectKit
 
     #: (String, String) -> void
     def preserve_executable_bit(src, dest)
-      mode = File.stat(src).mode
-      File.chmod(mode, dest) if (mode & 0o111).nonzero?
+      return unless (File.stat(src).mode & 0o111).nonzero?
+      File.chmod(File.stat(dest).mode | 0o111, dest)
     end
   end
 end

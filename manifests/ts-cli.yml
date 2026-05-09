@@ -8,12 +8,10 @@ extends:
 
 capabilities:
   supported:
-    - cli
     - coverage
     - github-actions
     - mise
   default:
-    - cli
     - mise
     - github-actions
     - coverage

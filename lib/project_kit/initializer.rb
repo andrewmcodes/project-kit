@@ -51,7 +51,7 @@ module ProjectKit
         raise InitializerError, "initializer failed (#{status.exitstatus}): #{output}"
       end
 
-      logger.puts output unless output.empty?
+      log(output) unless output.empty?
       self
     end
 

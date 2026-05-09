@@ -20,7 +20,7 @@ module ProjectKit
           edit(WORKFLOW) do |content|
             next content if content.match?(/name: Lint\n\s+continue-on-error: true/)
 
-            content.sub(/(\s+)- name: Lint\n/) do
+            content.sub(/^([ \t]+)- name: Lint\n/) do
               indent = Regexp.last_match(1)
               "#{indent}- name: Lint\n#{indent}  continue-on-error: true\n"
             end

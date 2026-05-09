@@ -13,7 +13,6 @@ module ProjectKit
       .editorconfig
       .gitignore
       AGENTS.md
-      mise.toml
     ].freeze
 
     attr_reader :path #: String
